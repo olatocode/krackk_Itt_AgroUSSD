@@ -511,21 +511,27 @@ def main():
     #     print("Please restart the application.")
 
     
+    """Main application entry point"""
     try:
-        # Ask user to enter USSD short code
-        ussd_code = input("Enter USSD code to start (e.g., *888#): ").strip()
-        
-        if ussd_code != "*888#":
-            print("❌ Invalid USSD code. Please try again.")
-            return  # Exit program if wrong code
+        # Keep asking until correct USSD code is entered
+        while True:
+            ussd_code = input("Enter USSD code to start (e.g., *888#): ").strip()
+            
+            if ussd_code == "*888#":
+                print("✅ USSD session started successfully!")
+                break
+            else:
+                print("❌ Invalid USSD code. Please try again.\n")
         
         app = USSDInterface()
         app.main_menu()
+        
     except KeyboardInterrupt:
         print("\n\nSystem interrupted by user. Goodbye!")
     except Exception as e:
         print(f"\nAn unexpected error occurred: {e}")
         print("Please restart the application.")
+
 
 
 if __name__ == "__main__":
